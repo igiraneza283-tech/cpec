@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Doctors – Byumba Hospital</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .doctor-card-full {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .doctor-card-full:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+    .doc-avatar {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+    }
+    .doc-info { padding: 24px; flex: 1; }
+    .doc-info h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text); margin-bottom: 4px; }
+    .doc-info .spec { color: var(--teal); font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+    .doc-info p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 14px; }
+    .doc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .doc-tag { background: var(--bg-light); color: var(--teal); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 50px; }
+    .doc-footer { padding: 14px 24px; background: var(--bg-light); border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); display: flex; justify-content: space-between; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .filter-tab { padding: 8px 20px; border: 2px solid var(--border); border-radius: 50px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; background: white; transition: all 0.2s; }
+    .filter-tab:hover, .filter-tab.active { border-color: var(--teal); color: var(--teal); background: var(--bg-light); }
+  </style>
+</head>
+<body>
+
+<div class="emergency-bar">
+  🚨 Emergency? Call us immediately: <a href="tel:+250788000000">+250 788 000 000</a> &nbsp;|&nbsp; Open 24/7
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🏥</div>
+      <div class="logo-text">
+        <h1>Byumba Hospital</h1>
+        <span>Gicumbi District, Rwanda</span>
+      </div>
+    </a>
+    <button class="hamburger" onclick="this.parentElement.querySelector('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="departments.html">Departments</a>
+      <a href="doctors.html" class="active">Doctors</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html#appointment" class="nav-cta">Book Appointment</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h2>Our Medical Team</h2>
+  <p>Meet the qualified professionals dedicated to your health and wellbeing</p>
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> <span>›</span> <span>Our Doctors</span>
+  </div>
+</div>
+
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Medical Staff</div>
+      <h2 class="section-title">Our Qualified Doctors & Specialists</h2>
+      <p class="section-subtitle">Our team of dedicated medical professionals brings years of training and a passion for patient care to Byumba Hospital.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active">All Doctors</button>
+      <button class="filter-tab">Internal Medicine</button>
+      <button class="filter-tab">Surgery</button>
+      <button class="filter-tab">Obstetrics</button>
+      <button class="filter-tab">Pediatrics</button>
+      <button class="filter-tab">Mental Health</button>
+    </div>
+
+    <div class="doctors-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Emmanuel Nkurunziza</h4>
+          <div class="spec">Medical Director · Internal Medicine</div>
+          <p>Over 20 years of clinical and leadership experience in internal medicine and hospital management. Trained at University of Rwanda and holds a fellowship in tropical medicine.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Diabetes</span>
+            <span class="doc-tag">Hypertension</span>
+            <span class="doc-tag">HIV Care</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Fri</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Alice Mukamana</h4>
+          <div class="spec">Head of Clinical Services · Surgery</div>
+          <p>Specialist surgeon with expertise in general and emergency surgery. Holds a Masters in Surgery from a regional university. Pioneer in quality improvement programs at Byumba.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">General Surgery</span>
+            <span class="doc-tag">Emergency Surgery</span>
+            <span class="doc-tag">Wound Care</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Sat</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Solange Uwineza</h4>
+          <div class="spec">Obstetrics & Gynecology</div>
+          <p>Dedicated OB/GYN physician with 12 years of experience in maternal health. Passionate about reducing maternal mortality in rural Rwanda through quality antenatal and intrapartum care.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Antenatal Care</span>
+            <span class="doc-tag">C-Section</span>
+            <span class="doc-tag">Family Planning</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Fri + On-call</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Théodore Nsengimana</h4>
+          <div class="spec">Pediatrics & Neonatology</div>
+          <p>Paediatrician specializing in newborn care and child nutrition. Works closely with the nutrition program to address childhood malnutrition in Gicumbi District.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Neonatal Care</span>
+            <span class="doc-tag">Child Nutrition</span>
+            <span class="doc-tag">Vaccines</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Fri</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Marie Claire Uwimana</h4>
+          <div class="spec">Mental Health & Psychiatry</div>
+          <p>Psychiatrist with a focus on community mental health, trauma counseling, and substance use treatment. Leads the hospital's mental health outreach program in surrounding sectors.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Depression</span>
+            <span class="doc-tag">Trauma</span>
+            <span class="doc-tag">Substance Use</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Thu</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Pascal Hagenimana</h4>
+          <div class="spec">Orthopedics</div>
+          <p>Orthopaedic surgeon with expertise in trauma fracture management, joint conditions, and post-surgical rehabilitation. Handles the highest volume of orthopedic cases in the district.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Fractures</span>
+            <span class="doc-tag">Joint Care</span>
+            <span class="doc-tag">Trauma Surgery</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Tue, Thu, Fri</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Francine Nyiransabimana</h4>
+          <div class="spec">Internal Medicine · HIV/AIDS</div>
+          <p>Infectious disease specialist dedicated to HIV/AIDS treatment, tuberculosis management, and community health education. Certified by the Rwanda Treatment and Research Center.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">HIV/AIDS</span>
+            <span class="doc-tag">Tuberculosis</span>
+            <span class="doc-tag">Infectious Disease</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon, Wed, Fri</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+      <div class="doctor-card-full">
+        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Gérard Bizimana</h4>
+          <div class="spec">General Practitioner</div>
+          <p>Experienced GP providing primary care consultations, chronic disease management, and preventive health services. Known for thoroughness and patient-centered approach.</p>
+          <div class="doc-tags">
+            <span class="doc-tag">Primary Care</span>
+            <span class="doc-tag">Preventive Health</span>
+            <span class="doc-tag">Chronic Disease</span>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <span>📅 Mon–Sat</span>
+          <a href="contact.html" style="color:var(--teal);font-weight:600;text-decoration:none;">Book →</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-8">
+      <p style="color: var(--text-muted); margin-bottom: 20px;">Want to schedule a consultation with any of our specialists?</p>
+      <a href="contact.html#appointment" class="btn-primary">📅 Book an Appointment</a>
+    </div>
+  </div>
+</section>
+
+<!-- Nursing Team -->
+<section class="section section-bg">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">Support Staff</div>
+      <h2 class="section-title">Our Nursing & Allied Health Team</h2>
+      <p class="section-subtitle">Behind every great doctor is an equally dedicated team of nurses, clinical officers, lab technicians, and support staff.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" style="text-align:center;">
+        <div class="service-icon" style="margin:0 auto 16px;">👩‍⚕️</div>
+        <h3>Registered Nurses</h3>
+        <p>Over 30 qualified registered nurses providing 24/7 bedside care, medication administration, and patient monitoring across all wards.</p>
+      </div>
+      <div class="service-card" style="text-align:center;">
+        <div class="service-icon" style="margin:0 auto 16px;">🔬</div>
+        <h3>Laboratory Technicians</h3>
+        <p>Certified laboratory technologists conducting precise diagnostics using accredited equipment and quality-controlled procedures.</p>
+      </div>
+      <div class="service-card" style="text-align:center;">
+        <div class="service-icon" style="margin:0 auto 16px;">🩻</div>
+        <h3>Radiographers</h3>
+        <p>Qualified radiography professionals operating imaging equipment and producing high-quality diagnostic images for physician review.</p>
+      </div>
+      <div class="service-card" style="text-align:center;">
+        <div class="service-icon" style="margin:0 auto 16px;">🏃</div>
+        <h3>Physiotherapists</h3>
+        <p>Licensed physiotherapists helping patients regain mobility, strength, and function through personalized rehabilitation programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">
+          <h1 style="font-size:1rem;">Byumba Hospital</h1>
+          <span>Gicumbi District, Rwanda</span>
+        </div>
+      </a>
+      <p>Providing quality healthcare services to the people of Gicumbi District with compassion, professionalism, and dedication.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Our Doctors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html">Emergency Care</a></li>
+        <li><a href="services.html">Laboratory</a></li>
+        <li><a href="services.html">Maternity</a></li>
+        <li><a href="services.html">Vaccination</a></li>
+        <li><a href="services.html">Radiology</a></li>
+        <li><a href="services.html">Pharmacy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <ul class="footer-contact-list">
+        <li><span>📍</span><span>Byumba, Gicumbi District, Northern Province, Rwanda</span></li>
+        <li><span>📞</span><span>+250 788 000 000</span></li>
+        <li><span>✉️</span><span>info@byumbahospital.rw</span></li>
+        <li><span>🕐</span><span>Emergency: 24 hours, 7 days</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Byumba Hospital. All rights reserved.</span>
+    <span>Ministry of Health – Rwanda Accredited</span>
+  </div>
+</footer>
+
+</body>
+</html>
